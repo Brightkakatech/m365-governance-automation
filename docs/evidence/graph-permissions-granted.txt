@@ -1,0 +1,10 @@
+User.Read.All granted
+AuditLog.Read.All granted
+Reports.Read.All granted
+Group.Read.All granted
+
+Permissions now held by aa-bk-governance :
+  Group.Read.All
+  User.Read.All
+  AuditLog.Read.All
+  Reports.Read.All

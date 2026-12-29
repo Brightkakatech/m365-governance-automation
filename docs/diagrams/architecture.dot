@@ -1,0 +1,26 @@
+digraph G {
+  rankdir=TB; bgcolor="white"; pad=0.3; nodesep=0.6; ranksep=0.6;
+  node [shape=box, fontname="Helvetica", fontsize=12, color="black", fontcolor="black", style="solid", margin="0.2,0.12"];
+  edge [fontname="Helvetica", fontsize=10, color="black", fontcolor="black"];
+
+  sched [label="Weekly schedule\nMonday 07:00"];
+  subgraph cluster_aa { label="Azure Automation account\naa-bk-governance"; labeljust=l; labelloc=t; margin=16; fontname="Helvetica"; fontsize=11; color="black";
+    rb [label="Runbook\nInvoke-GovernanceReports"];
+    mod [label="Runtime environment\nGraph modules + GovernanceReports"];
+    mi [label="System-assigned\nmanaged identity"];
+  }
+  graph_ [label="Microsoft Graph\n(read only)"];
+  tenant [label="Microsoft 365 tenant\nusers, groups, Teams,\nMFA registration, sign-ins"];
+  st [label="Storage account stbkgov2026\ncontainer: reports (private)\n5 CSV files per run"];
+  gh [label="GitHub Actions\nPSScriptAnalyzer + Pester"];
+  repo [label="GitHub repository"];
+
+  sched -> rb [label="starts"];
+  mod -> rb [style=dashed, label="loads"];
+  rb -> mi [label="signs in as"];
+  mi -> graph_ [label="User.Read.All, AuditLog.Read.All,\nReports.Read.All, Group.Read.All"];
+  graph_ -> tenant [dir=both];
+  mi -> st [label="Storage Blob Data Contributor\n(this account only)"];
+  repo -> gh [label="every push"];
+  repo -> mod [style=dashed, label="module zip"];
+}
